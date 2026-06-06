@@ -1,0 +1,103 @@
+.skills {
+    margin: 4% 0;
+}
+
+.skills h1 {
+    font-size: 36px;
+    margin-bottom: 30px;
+    text-align: center;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.skills ul {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
+    gap: 25px;
+    list-style-type: none;
+    padding: 2%;
+    margin: 0;
+}
+
+.skills ul li {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 2.5%;
+    border-radius: 12px;
+    background: linear-gradient(135deg, #f5f7fa 0%, #f0f3fa 100%);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+    flex-direction: column;
+    gap: 10px;
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    border: 2px solid transparent;
+    position: relative;
+    overflow: hidden;
+}
+
+.skills ul li::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    transition: all 0.4s ease;
+    z-index: -1;
+    opacity: 0.05;
+}
+
+.skills ul li:hover::before {
+    left: 0;
+    opacity: 0.15;
+}
+
+.skills ul li:hover {
+    transform: translateY(-12px) scale(1.05);
+    box-shadow: 0 20px 50px rgba(102, 126, 234, 0.3);
+    border-color: #667eea;
+    background: white;
+}
+
+.skill-image {
+    width: 70px;
+    height: 70px;
+    object-fit: contain;
+    transition: all 0.3s ease;
+}
+
+.skills ul li:hover .skill-image {
+    transform: scale(1.15) rotate(-5deg);
+    filter: drop-shadow(0 5px 15px rgba(102, 126, 234, 0.4));
+}
+
+.skill-text {
+    font-weight: 700;
+    font-size: 13px;
+    text-align: center;
+    color: #667eea;
+    transition: all 0.3s ease;
+    letter-spacing: 0.3px;
+}
+
+.skills ul li:hover .skill-text {
+    color: #764ba2;
+    font-size: 14px;
+}
+
+@media (max-width: 1024px) {
+    .skills ul {
+        grid-template-columns: repeat(auto-fit, minmax(90px, 1fr));
+        gap: 20px;
+    }
+}
+
+@media (max-width: 768px) {
+    .skills ul {
+        grid-template-columns: repeat(auto-fit, minmax(80px, 1fr));
+        gap: 15px;
+    }
+}
